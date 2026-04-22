@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anil Reddy Site | Rocket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { display: flex; }
+        #sidebar { width: 250px; min-height: 100vh; background: #f8f9fa; padding: 20px; border-right: 1px solid #ddd; }
+        #content { flex-grow: 1; padding: 40px; }
+        .chart-container { width: 100%; height: 300px; margin-bottom: 40px; }
+    </style>
+</head>
+<body>
+
+<div id="sidebar">
+    <h3>Navigation</h3>
+    <img src="https://via.placeholder.com/150" class="img-fluid rounded mb-3">
+    <p>Welcome to Anil's Site</p>
+    <input type="email" class="form-control mb-2" placeholder="Mail Address">
+    <input type="password" class="form-control mb-2" placeholder="Password">
+    <button class="btn btn-primary w-100 mb-3">Login</button>
+    <hr>
+    <h6>Professional Status</h6>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="status" id="s1" checked>
+        <label class="form-check-label" for="s1">Student</label>
+    </div>
+</div>
+
+<div id="content" class="container">
+    <h1>🚀 ANIL REDDY SITE</h1>
+    <p class="lead">Welcome to my web page</p>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="alert alert-info">Information available here.</div>
+            <div class="alert alert-success">Task completed successfully!</div>
+        </div>
+        <div class="col-md-6">
+            <div class="alert alert-warning">Please check your input.</div>
+            <div class="alert alert-danger">System encountered an error.</div>
+        </div>
+    </div>
+
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#profile">Profile</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#widgets">Widgets</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#data">Data Insights</button></li>
+    </ul>
+
+    <div class="tab-content pt-3">
+        <div class="tab-pane fade show active" id="profile">
+            <h3>User Profile</h3>
+            <p><strong>Employee Name:</strong> Anil Reddy</p>
+            <p class="text-muted">Site Administrator & Developer</p>
+            <hr>
+            <p>Math: \( a + bx^2 + c = 0 \)</p>
+        </div>
+
+        <div class="tab-pane fade" id="widgets">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3 form-check"><input type="checkbox" class="form-check-input"> Stay logged in</div>
+                    <select class="form-select mb-3"><option>ML</option><option>Cloud</option></select>
+                </div>
+                <div class="col-md-6">
+                    <label>Experience Level</label>
+                    <input type="range" class="form-range" min="0" max="100">
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="data">
+            <h3>Bar Chart Analysis</h3>
+            <div class="chart-container"><canvas id="barChart"></canvas></div>
+            <h3>Area Trend</h3>
+            <div class="chart-container"><canvas id="areaChart"></canvas></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Logic to render charts using data passed from Flask
+    const ctxBar = document.getElementById('barChart').getContext('2d');
+    new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+            labels: {{ labels|tojson }},
+            datasets: [{ label: 'Metric A', data: {{ values['Metric_A']|tojson }}, backgroundColor: 'blue' }]
+        }
+    });
+
+    const ctxArea = document.getElementById('areaChart').getContext('2d');
+    new Chart(ctxArea, {
+        type: 'line',
+        data: {
+            labels: {{ labels|tojson }},
+            datasets: [{ label: 'Metric B', data: {{ values['Metric_B']|tojson }}, fill: true, borderColor: 'green' }]
+        }
+    });
+</script>
+
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</body>
+</html>
